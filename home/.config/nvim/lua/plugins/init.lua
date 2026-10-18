@@ -20,10 +20,13 @@ vim.pack.add({
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/sindrets/diffview.nvim",
   "https://github.com/mrcjkb/rustaceanvim",
+  "https://github.com/stevearc/overseer.nvim",
 
   -- ui
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/akinsho/bufferline.nvim",
+  "https://github.com/smart-splits-nvim/smart-splits.nvim",
+  "https://github.com/smart-splits-nvim/backend-tmux",
 
   -- files
   "https://github.com/nvim-tree/nvim-tree.lua",
@@ -55,10 +58,12 @@ require("plugins.conform")
 require("plugins.lint")
 require("plugins.gitsigns")
 require("plugins.diffview")
+require("plugins.overseer")
 
 -- ui
 require("plugins.lualine")
 require("plugins.bufferline")
+require("plugins.smart-splits")
 
 -- files
 require("plugins.nvim-tree")

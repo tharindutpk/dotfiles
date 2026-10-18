@@ -1,5 +1,7 @@
 vim.schedule(function()
   require("fzf-lua").setup({ winopts = { height = 0.80, row = 0.5 } })
+  -- Pickers built on vim.ui.select (task lists, code actions) use fzf too.
+  require("fzf-lua").register_ui_select()
 end)
 
 local M = {}

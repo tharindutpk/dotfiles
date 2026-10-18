@@ -1,7 +1,7 @@
 # dotfiles
 
-macOS setup — fish, Ghostty, Neovim, mise, yazi, lazygit, Zed — managed with
-GNU Stow.
+macOS setup — fish, Ghostty, tmux, Neovim, mise, yazi, lazygit, Zed — managed
+with GNU Stow.
 
 ## Install
 

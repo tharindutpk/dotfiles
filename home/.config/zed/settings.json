@@ -7,7 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "buffer_font_family": ".ZedMono",
+  "terminal": {
+    "font_family": "GoogleSansCode Nerd Font Mono"
+  },
+  "buffer_font_family": "Google Sans Code",
   "telemetry": {
     "diagnostics": true,
     "metrics": true,
@@ -24,10 +27,10 @@
     "dark": "Zed (Default)"
   },
   "ui_font_size": 16,
-  "buffer_font_size": 15,
+  "buffer_font_size": 15.0,
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "Kanagawa Dragon - No Italics",
   },
 }

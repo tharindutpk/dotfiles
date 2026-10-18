@@ -6,10 +6,8 @@ map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
 
-map("n", "<C-h>", "<C-w><C-h>", { desc = "Focus left window" })
-map("n", "<C-l>", "<C-w><C-l>", { desc = "Focus right window" })
-map("n", "<C-j>", "<C-w><C-j>", { desc = "Focus lower window" })
-map("n", "<C-k>", "<C-w><C-k>", { desc = "Focus upper window" })
+-- Ctrl-h/j/k/l window movement lives in plugins/smart-splits.lua, so the same
+-- keys also cross into tmux panes.
 
 map("n", "<leader>tl", "<cmd>set list!<CR>", { desc = "Toggle whitespace" })
 map("n", "<leader>tw", "<cmd>set wrap!<CR>", { desc = "Toggle line wrap" })
