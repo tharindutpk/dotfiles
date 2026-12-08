@@ -1,31 +1,14 @@
 local ensure_installed = {
   -- language servers
-  "bash-language-server",
   "clangd",
-  "gopls",
-  "lua-language-server",
-  "ruff",
   "svelte-language-server",
-  "ty",
-  "vtsls",
 
   -- formatters
   "clang-format",
-  "gofumpt",
-  "goimports",
-  "prettierd",
-  "shfmt",
-  "sql-formatter",
-  "stylua",
-
-  -- linters
-  "biome",
-  "markdownlint",
-  "shellcheck",
 }
 
 vim.schedule(function()
-  require("mason").setup()
+  require("mason").setup({ PATH = "append" })
   require("fidget").setup()
 
   require("mason-tool-installer").setup({
