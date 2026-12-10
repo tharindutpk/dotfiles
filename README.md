@@ -5,21 +5,38 @@ with GNU Stow.
 
 ## Install
 
+On a new Mac, in the default shell (zsh):
+
 ```sh
-git clone git@github.com:tharindutpk/dotfiles.git ~/.dotfiles
+# Homebrew, which also installs Apple's command line tools, git included
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Sign in to GitHub and clone over HTTPS: a new Mac has no SSH key yet
+brew install gh
+gh auth login
+gh repo clone tharindutpk/dotfiles ~/.dotfiles
+
 ~/.dotfiles/install.sh
 ```
 
-`install.sh` installs Homebrew and everything in the `Brewfile`, links `home/`
-into `$HOME`, then installs Node and Go with mise. Rust comes from rustup,
-separately. It is safe to re-run.
+`install.sh` installs everything in the `Brewfile`, links `home/` into
+`$HOME`, installs Node, Go and corepack with mise, then Rust with rustup, plus
+the rust-analyzer that Neovim uses. It is safe to re-run, though each run also
+upgrades anything outdated.
 
-Neovim's Rust support (rustaceanvim) needs rust-analyzer, which rustup
-installs as a component:
+Before linking, it moves any file already sitting where a link should go (an
+app's first-run config, or the `~/.gitconfig` that `gh auth login` writes) to
+`~/.dotfiles-backup/<date>/`, so Stow never stops on a conflict.
 
-```sh
-rustup component add rust-analyzer
-```
+Apps (Ghostty, iTerm2, Zed, Docker Desktop) are installed by hand; only their
+settings live here.
+
+After it finishes:
+
+- Make fish the login shell: `install.sh` prints the two commands.
+- Open Neovim once, so it installs its plugins.
+- Open Zed once, so it installs the Kanagawa theme extension.
 
 ## How the linking works
 

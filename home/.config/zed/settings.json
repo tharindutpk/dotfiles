@@ -16,8 +16,9 @@
     "metrics": true,
     "anthropic_retention": false
   },
-  "session": {
-    "trust_all_worktrees": true
+  "auto_install_extensions": {
+    // Provides the dark theme below, so a new Mac installs it on first launch.
+    "kanagawa-themes": true
   },
   "vim_mode": true,
   "base_keymap": "Zed",

@@ -1,5 +1,5 @@
 # The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/tharindu/.docker/bin"
+fish_add_path -g -a ~/.docker/bin
 # End of Docker Desktop section.
 
 set -g fish_greeting

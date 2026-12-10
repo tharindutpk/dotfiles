@@ -1,6 +1,9 @@
 [tools]
 node = "lts"
 go = "latest"
+# Installed per tool by mise, so a new Node LTS does not leave it behind the way
+# a global npm install would.
+"npm:corepack" = "latest"
 
 [env]
 GOBIN = "{{env.HOME}}/go/bin"
