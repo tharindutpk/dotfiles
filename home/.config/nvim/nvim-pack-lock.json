@@ -8,10 +8,6 @@
       "rev": "1df26ce58ead73a55a1f4f0f8bf4b1850be2d7f2",
       "src": "https://github.com/rmagatti/alternate-toggler"
     },
-    "backend-tmux": {
-      "rev": "9e9e6aa9b3eb7a8d3896a993611622ac97abff52",
-      "src": "https://github.com/smart-splits-nvim/backend-tmux"
-    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
@@ -94,10 +90,6 @@
       "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
       "src": "https://github.com/stevearc/oil.nvim"
     },
-    "overseer.nvim": {
-      "rev": "a93d9f6d6defdac4bcd6d2c8ba988650e42e0a0e",
-      "src": "https://github.com/stevearc/overseer.nvim"
-    },
     "persistence.nvim": {
       "rev": "b20b2a7887bd39c1a356980b45e03250f3dce49c",
       "src": "https://github.com/folke/persistence.nvim"
@@ -105,10 +97,6 @@
     "rustaceanvim": {
       "rev": "2a894d195adb1384495988b95188c0a0c61f84bc",
       "src": "https://github.com/mrcjkb/rustaceanvim"
-    },
-    "smart-splits.nvim": {
-      "rev": "72d073c5a10f6aec93e7cb7f5dc450f9559ed376",
-      "src": "https://github.com/smart-splits-nvim/smart-splits.nvim"
     },
     "snacks.nvim": {
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",

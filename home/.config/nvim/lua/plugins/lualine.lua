@@ -11,7 +11,7 @@ vim.schedule(function()
     sections = {
       lualine_b = { "branch" },
       lualine_c = { { "filename", file_status = true, path = 1 } },
-      lualine_x = { "overseer", "diff", "diagnostics", "encoding", "fileformat", "filetype" },
+      lualine_x = { "diff", "diagnostics", "encoding", "fileformat", "filetype" },
     },
     extensions = { "mason", "nvim-tree", "oil" },
   })

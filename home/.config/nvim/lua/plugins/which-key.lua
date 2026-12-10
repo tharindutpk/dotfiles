@@ -9,7 +9,6 @@ vim.schedule(function()
       { "<leader>g", group = "Git", mode = { "n", "v" } },
       { "<leader>h", group = "Git hunk", mode = { "n", "v" } },
       { "<leader>p", group = "Packages" },
-      { "<leader>r", group = "Run" },
       { "<leader>s", group = "Search" },
       { "<leader>t", group = "Toggle" },
     },
