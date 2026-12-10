@@ -1,6 +1,10 @@
 vim.schedule(function()
   require("nvim-tree").setup({
     hijack_cursor = true,
+    -- oil owns directory buffers (`nvim .`, `:e src/`); left on, nvim-tree
+    -- would race it for every one opened after startup.
+    hijack_netrw = false,
+    hijack_directories = { enable = false },
     renderer = {
       group_empty = true,
       special_files = {

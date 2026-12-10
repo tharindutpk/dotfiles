@@ -17,6 +17,7 @@ vim.pack.add({
   "https://github.com/rafamadriz/friendly-snippets",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/mfussenegger/nvim-lint",
+  "https://github.com/b0o/SchemaStore.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/sindrets/diffview.nvim",
   "https://github.com/mrcjkb/rustaceanvim",
@@ -53,6 +54,7 @@ require("plugins.snacks")
 -- tooling
 require("plugins.fzf")
 require("plugins.mason")
+require("plugins.fidget")
 require("plugins.blink")
 require("plugins.conform")
 require("plugins.lint")

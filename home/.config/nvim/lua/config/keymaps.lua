@@ -1,8 +1,8 @@
 local map = vim.keymap.set
 
 map("i", "jk", "<Esc>", { desc = "Exit insert mode" })
-map("t", "jk", "<C-\\><C-n>", { desc = "Exit terminal mode (alt)" })
-map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+-- Terminal-mode escapes (jk, <Esc><Esc>) are set per buffer in
+-- config/autocmds.lua, so programs like lazygit keep j, k and <Esc>.
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
 

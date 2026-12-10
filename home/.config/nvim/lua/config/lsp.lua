@@ -65,4 +65,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Restart and stop are built in: `:lsp restart`, `:lsp stop`, and
 -- `:RustAnalyzer restart` for rust-analyzer, which rustaceanvim starts itself.
-vim.lsp.enable({ "bashls", "clangd", "gopls", "lua_ls", "ruff", "ty", "vtsls" })
+vim.lsp.enable({
+  "bashls",
+  "clangd",
+  "gopls",
+  "jsonls",
+  "lua_ls",
+  "ruff",
+  "tailwindcss",
+  "taplo",
+  "ty",
+  "vtsls",
+  "yamlls",
+})

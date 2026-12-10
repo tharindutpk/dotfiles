@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "SchemaStore.nvim": {
+      "rev": "966d58c6cf5007a5ba3f668956a8a14c98aac34a",
+      "src": "https://github.com/b0o/SchemaStore.nvim"
+    },
     "alternate-toggler": {
       "rev": "1df26ce58ead73a55a1f4f0f8bf4b1850be2d7f2",
       "src": "https://github.com/rmagatti/alternate-toggler"

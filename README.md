@@ -14,6 +14,13 @@ git clone git@github.com:tharindutpk/dotfiles.git ~/.dotfiles
 into `$HOME`, then installs Node and Go with mise. Rust comes from rustup,
 separately. It is safe to re-run.
 
+Neovim's Rust support (rustaceanvim) needs rust-analyzer, which rustup
+installs as a component:
+
+```sh
+rustup component add rust-analyzer
+```
+
 ## How the linking works
 
 `home/` mirrors `$HOME`: `home/.gitconfig` becomes `~/.gitconfig`, and

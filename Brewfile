@@ -22,6 +22,8 @@ brew "git"
 brew "gofumpt"
 # Go formatter that additionally inserts import statements
 brew "goimports"
+# Fast linters runner for Go
+brew "golangci-lint"
 # Language server for the Go language
 brew "gopls"
 # Simple terminal UI for git commands
@@ -52,6 +54,10 @@ brew "sql-formatter"
 brew "stow"
 # Opinionated Lua code formatter
 brew "stylua"
+# LSP for TailwindCSS
+brew "tailwindcss-language-server"
+# TOML toolkit written in Rust
+brew "taplo"
 # Terminal multiplexer
 brew "tmux"
 # Program that allows you to count code, quickly
@@ -64,10 +70,14 @@ brew "tree-sitter-cli"
 brew "ty"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Language servers for HTML, CSS, JavaScript, and JSON extracted from vscode
+brew "vscode-langservers-extracted"
 # LSP wrapper for typescript extension of vscode
 brew "vtsls"
 # Internet file retriever
 brew "wget"
+# Language Server for Yaml Files
+brew "yaml-language-server"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 # Feature-rich command-line audio/video downloader

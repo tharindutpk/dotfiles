@@ -21,7 +21,11 @@ return {
         callSnippet = "Replace",
       },
       workspace = {
-        library = { vim.env.VIMRUNTIME },
+        library = {
+          vim.env.VIMRUNTIME,
+          -- Plugins installed by vim.pack, so their types and globals resolve.
+          vim.fn.stdpath("data") .. "/site/pack/core/opt",
+        },
         checkThirdParty = false,
       },
     },
