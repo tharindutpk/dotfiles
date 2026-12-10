@@ -1,7 +1,6 @@
 local ensure_installed = {
   -- language servers
   "clangd",
-  "svelte-language-server",
 
   -- formatters
   "clang-format",

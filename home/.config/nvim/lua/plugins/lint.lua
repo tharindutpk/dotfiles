@@ -16,7 +16,6 @@ vim.schedule(function()
     json = biome,
     markdown = { "markdownlint" },
     sh = { "shellcheck" },
-    svelte = biome,
     typescript = biome,
     typescriptreact = biome,
   }

@@ -24,7 +24,6 @@ require("treesitter-modules").setup({
     "regex",
     "rust",
     "sql",
-    "svelte",
     "templ",
     "toml",
     "tsx",

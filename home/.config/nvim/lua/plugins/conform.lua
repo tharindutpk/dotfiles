@@ -24,7 +24,6 @@ require("conform").setup({
     scss = { "prettierd" },
     sh = { "shfmt" },
     sql = { "sql_formatter" },
-    svelte = { "prettierd" },
     typescript = { "prettierd" },
     typescriptreact = { "prettierd" },
     yaml = { "prettierd" },
