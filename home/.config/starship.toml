@@ -1,0 +1,25 @@
+# Starship prompt. Anything not set here keeps Starship's default:
+# https://starship.rs/config/
+#
+# The schema line gives completion and checking for this file in Zed and
+# Neovim (taplo).
+"$schema" = "https://starship.rs/config-schema.json"
+
+# When a command fails, show its exit code next to the prompt, e.g. ✘ 127.
+# The red ❯ alone says something failed, not what.
+[status]
+disabled = false
+symbol = "✘ "
+format = "[$symbol$status]($style) "
+
+# Long paths: keep the last 4 folders and mark the cut, so a truncated path
+# doesn't look like a top-level one. Inside a git repo the path still starts
+# at the repo root.
+[directory]
+truncation_length = 5
+truncation_symbol = "…/"
+
+# The version field from package.json, Cargo.toml and similar. Noise while
+# you're building something rather than publishing it.
+[package]
+disabled = true

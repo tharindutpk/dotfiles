@@ -15,3 +15,4 @@ if OS.mac?
   cask "font-hack"
   cask "font-hack-nerd-font"
 end
+brew "starship"
