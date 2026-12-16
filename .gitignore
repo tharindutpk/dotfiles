@@ -1,2 +1,7 @@
 .DS_Store
 *.local
+
+# Ignore outputs as these are all rebuilt by the app itself.
+home/.config/zsh/.zsh_history
+home/.config/zsh/.zcompdump*
+home/.config/zsh/.zsh_sessions/

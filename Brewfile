@@ -1,3 +1,6 @@
 brew "gh"
 brew "git"
 brew "stow"
+brew "fzf"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"

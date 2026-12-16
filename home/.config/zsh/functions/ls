@@ -1,0 +1,25 @@
+# ls: colors, plus a marker after each name when printing to the terminal
+# (/ folder, @ link, * program), the way fish's ls worked. Output piped into
+# another command stays plain, so scripts and `ls | ...` see bare names.
+#
+# GNU ls (Linux) takes --color=auto; macOS's ls takes -G. The first call works
+# out which, and later calls reuse the answer.
+#
+# zsh loads this file as the body of `ls` the first time you run it.
+
+if (( ! ${+_ls_color_opt} )); then
+  typeset -g _ls_color_opt=
+  local opt
+  for opt in --color=auto -G; do
+    if command ls $opt / >/dev/null 2>&1; then
+      _ls_color_opt=$opt
+      break
+    fi
+  done
+fi
+
+if [[ -t 1 ]]; then
+  command ls $_ls_color_opt -F "$@"
+else
+  command ls $_ls_color_opt "$@"
+fi
