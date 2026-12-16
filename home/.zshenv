@@ -8,3 +8,4 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_STATE_HOME="$HOME/.local/state"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export EDITOR=nvim
+. "$HOME/.cargo/env"
