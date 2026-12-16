@@ -1,0 +1,25 @@
+[user]
+	name = Tharindu Pramuditha
+	email = git@tharindu.co
+[core]
+	excludesFile = ~/.gitignore_global
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[merge]
+	conflictstyle = zdiff3
+[diff]
+	algorithm = histogram
+[rerere]
+	enabled = true
+[include]
+	path = ~/.gitconfig.local
+# Pushes to GitHub always go over SSH, with this machine's key, even from a
+# repo cloned with an https:// URL. Reads are left alone, so public repos
+# (Neovim plugins, Homebrew) still clone over plain HTTPS on any network,
+# with or without a key. No credential helper: git never stores a GitHub token.
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/
