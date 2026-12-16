@@ -16,3 +16,7 @@ if OS.mac?
   cask "font-hack-nerd-font"
 end
 brew "starship"
+brew "fd"
+brew "neovim"
+brew "ripgrep"
+brew "tree-sitter-cli"
