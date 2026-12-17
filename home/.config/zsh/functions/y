@@ -1,0 +1,12 @@
+# y: open Yazi, and cd to wherever you quit it.
+#
+# zsh loads this file as the body of `y` the first time you run it.
+
+local tmp cwd
+tmp=$(mktemp -t "yazi-cwd.XXXXXX")
+command yazi "$@" --cwd-file="$tmp"
+cwd=$(<"$tmp")
+if [[ -n $cwd && $cwd != "$PWD" && -d $cwd ]]; then
+  builtin cd -- "$cwd"
+fi
+command rm -f -- "$tmp"

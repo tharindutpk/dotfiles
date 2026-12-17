@@ -1,0 +1,72 @@
+# cleanup: clear dev-tool caches and old versions to get disk space back.
+#
+# Everything removed here is re-downloaded or rebuilt on demand, so the only
+# cost is a slower first build or install afterwards. Tools that are not
+# installed are skipped.
+#
+# zsh loads this file as the body of `cleanup` the first time you run it.
+
+local before after freed npm_cache
+local cargo_home=${CARGO_HOME:-$HOME/.cargo}
+local state=${XDG_STATE_HOME:-$HOME/.local/state}
+
+before=$(df -k "$HOME" | awk 'NR == 2 { print $4 }')
+
+if command -v brew >/dev/null; then
+  echo "==> homebrew"
+  # Orphaned dependencies, old versions, and every cached download.
+  brew autoremove
+  brew cleanup --prune=all
+fi
+
+if command -v npm >/dev/null; then
+  echo "==> npm"
+  npm cache clean --force
+  # `cache clean` only empties _cacache; npx packages and logs sit beside it.
+  npm_cache=$(npm config get cache)
+  [[ -n $npm_cache ]] && command rm -rf "$npm_cache/_npx" "$npm_cache/_logs"
+fi
+
+if command -v corepack >/dev/null; then
+  echo "==> corepack"
+  corepack cache clean
+fi
+
+if command -v go >/dev/null; then
+  echo "==> go"
+  # Build, test and fuzz caches, plus every downloaded module.
+  go clean -cache -testcache -fuzzcache -modcache
+fi
+
+if [[ -d $cargo_home ]]; then
+  echo "==> cargo"
+  # registry/ and git/ are download caches. build/ is where build.build-dir
+  # in ~/.cargo/config.toml puts every project's intermediate artifacts.
+  # Leaves bin/, config.toml and credentials alone.
+  command rm -rf "$cargo_home/registry" "$cargo_home/git" "$cargo_home/build"
+fi
+
+if command -v uv >/dev/null; then
+  echo "==> uv"
+  uv cache clean
+fi
+
+# Last, so npm and go above still run on the versions they started with.
+if command -v mise >/dev/null; then
+  echo "==> mise"
+  # Versions no tracked config asks for any more, e.g. the Node and Go left
+  # behind each time "lts" and "latest" move on.
+  mise prune --yes
+  mise cache clear
+fi
+
+echo "==> neovim logs"
+command rm -f "$state/nvim/lsp.log" "$state/nvim/log"
+
+after=$(df -k "$HOME" | awk 'NR == 2 { print $4 }')
+freed=$(( after > before ? after - before : 0 ))
+if (( freed >= 1048576 )); then
+  printf '==> done, freed %.1f GB\n' $(( freed / 1048576.0 ))
+else
+  printf '==> done, freed %d MB\n' $(( freed / 1024 ))
+fi

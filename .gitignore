@@ -5,3 +5,7 @@
 home/.config/zsh/.zsh_history
 home/.config/zsh/.zcompdump*
 home/.config/zsh/.zsh_sessions/
+home/.config/yazi/flavors/
+home/.config/yazi/plugins/
+home/.config/lazygit/state.yml
+home/.config/zed/prompts/
